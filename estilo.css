@@ -69,6 +69,15 @@ footer.pie{margin-top:56px;padding-top:16px;border-top:1px solid var(--regla);
      font-family:var(--mono);font-size:13px;color:var(--apagado)}
 footer.pie a{color:var(--apagado)}
 footer.pie .pie-links{display:flex;gap:14px;flex-wrap:wrap}
+/* NC3: suscripción. El botón usa el acento con el fondo como texto, así se
+   lee en los dos temas sin un color propio. */
+.suscribite{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+     margin:4px 0 32px;font-size:15px;color:var(--apagado)}
+.boton-suscripcion{display:inline-block;padding:9px 18px;border-radius:6px;
+     background:var(--acento);color:var(--fondo);font:600 15px/1.2 var(--sans);
+     text-decoration:none}
+.boton-suscripcion:hover{opacity:.88}
+footer.pie a.suscripcion{color:var(--acento);font-weight:600}
 /* La navegación del sitio no sirve en papel — un link "← Archivo" no
    lleva a ningún lado impreso. */
 @media print{.nav,footer.pie{display:none}}
