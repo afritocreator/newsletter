@@ -17,41 +17,60 @@
 <p class="sub">Cómo se arma cada edición, de dónde salen los datos, y qué
 tan lejos llega la verificación.</p>
 
-<h2>El comité</h2>
-<p>Cada edición la escribe un comité de modelos de lenguaje corriendo
-localmente (qwen2.5:7b, vía Ollama) — no un servicio en la nube, no un
-humano redactando a mano. El modelo nunca ve una fuente de datos ni puede
-llamar ninguna herramienta: solo recibe un bloque de cifras ya calculadas
-y la instrucción de redactar prosa sobre ellas, citándolas tal cual.</p>
+<h2>Cómo se escribe</h2>
+<p>El primer borrador lo escribe un modelo de lenguaje que corre en una
+computadora propia (qwen2.5:7b, vía Ollama). Después una persona lo lee
+contra los datos, corrige y reescribe lo que haga falta. El modelo nunca
+ve una fuente de datos ni puede llamar ninguna herramienta. Solo recibe un
+bloque de cifras ya calculadas. Algunas secciones (la línea de dólares,
+las tasas, los datos del INDEC y la agenda) las arma directamente el código,
+sin modelo.</p>
+<p>«Lo que se leyó» resume temas que circularon en la semana en la prensa económica.</p>
 
 <h2>Cero cifras inventadas, verificado — no prometido</h2>
 <p>Después de que el modelo escribe una sección, un verificador aparte
 extrae CADA número del texto y lo compara contra los datos que ese texto
 recibió. Si aparece una cifra sin respaldo, la edición se marca como no
 publicable en vez de salir igual con un número sin origen. Esto es una
-propiedad medida del sistema, no una promesa del prompt — el código que
-lo hace cumplir es público.</p>
+propiedad medida del sistema, no una instrucción al modelo.</p>
 <p>Lo que el verificador NO puede atrapar son errores de interpretación
 sobre números reales (a quién se le atribuye un superlativo, cómo se lee
 una brecha cambiaria) — esos se encuentran leyendo cada edición contra su
-propio dato antes de publicarla, y cuando aparece uno se corrige en la
-capa de datos, no pidiéndole al modelo que tenga más cuidado la próxima
-vez.</p>
+propio dato antes de publicarla, y cuando aparece uno se corrige en el
+código que arma los datos, no pidiéndole al modelo que tenga más cuidado
+la próxima vez.</p>
 
 <h2>De dónde salen los datos</h2>
-<p>Precios e índices: Alpaca. Tasas, inflación y calendario macro de
-EE.UU.: FRED. Calendario de balances: Finnhub. Sentimiento de noticias:
-FinBERT, corriendo local sobre los titulares de cada papel. Merval y
-bonos soberanos: BYMA Open Data y data912. Dólares, riesgo país y
-feriados de Argentina: dolarapi.com, argentinadatos.com. Noticias locales
-argentinas: el RSS de Ámbito Financiero.</p>
+<p><strong>EE.UU.</strong> Alpaca Markets aporta precios de índices,
+sectores y acciones. FRED aporta tasas, inflación y calendario macro.
+Finnhub aporta el calendario de balances y los resultados. Los titulares
+salen de Yahoo Finance y Finnhub, y FinBERT analiza su tono en forma local.</p>
+<p><strong>Argentina.</strong> Alpaca Markets aporta precios de ADRs en
+Nueva York y data912, de bonos soberanos en dólares. Para el Merval se
+consultan BYMA y Yahoo Finance. Las cotizaciones del dólar salen de dolarapi.com y argentinadatos.com. Esta última fuente también
+aporta riesgo país y feriados del mercado local. El BCRA aporta reservas,
+base monetaria y tasas en pesos. El INDEC aporta el IPC y otros datos oficiales.
+Las licitaciones salen de la Secretaría de Finanzas y los titulares locales,
+de Ámbito Financiero. Yahoo Finance y Finnhub aportan titulares de ADRs,
+cuyo tono analiza FinBERT. FRED aporta el calendario macro de EE.UU.</p>
+<p><strong>Emergentes.</strong> Alpaca Markets aporta precios de ETFs de
+países, regiones, materias primas, dólar, monedas y bonos en moneda local.
+Los tipos de referencia del Banco Central Europeo permiten calcular el cruce
+contra el dólar. Las tasas de política salen del BIS y del Banco Central do
+Brasil. El calendario reúne publicaciones de bancos centrales y oficinas de
+estadística, y los feriados salen de la librería holidays y de avisos de las
+bolsas. Los titulares provienen de medios e instituciones identificados en
+cada edición. Finnhub aporta el calendario de balances de empresas con ADR y FRED,
+el calendario macro de EE.UU.</p>
+<p>Cada edición lista al pie las fuentes que aportaron datos esa semana.</p>
+<p><strong lang="en">This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.</strong>
+<a href="https://fred.stlouisfed.org/docs/api/terms_of_use.html">Términos de la API de FRED</a></p>
 
 <h2>Lo que esto NO es</h2>
 <p><b>No es asesoramiento financiero ni una recomendación de inversión.</b>
-Es un proyecto de análisis propio sobre
-datos públicos, publicado para documentar el método. Cualquier decisión
-con plata propia requiere criterio propio, no la lectura de un
-newsletter generado por un comité de modelos de lenguaje.</p>
+Es un proyecto de análisis propio, publicado para documentar el método.
+Cualquier decisión con plata propia requiere criterio propio, no la lectura
+de un newsletter.</p>
 
 <footer class="pie"><div class="pie-links"><a href="index.html">Todas las ediciones</a>
 <a href="privacidad.html">Privacidad</a>
